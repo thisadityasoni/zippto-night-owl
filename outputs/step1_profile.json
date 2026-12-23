@@ -1,0 +1,30 @@
+{
+  "raw_rows": 340249,
+  "rows_stamped_utc": 102224,
+  "rows_naive_timestamp": 238025,
+  "test_rows": 917,
+  "status_counts": {
+    "DELIVERED": 321328,
+    "REFUNDED": 10128,
+    "CANCELLED": 8793
+  },
+  "city_raw_counts": {
+    "Bengaluru": 80300,
+    "Mumbai": 72839,
+    "Gurugram": 42640,
+    "Hyderabad": 42111,
+    "Bombay": 15687,
+    "mumbai": 15577,
+    "bengaluru ": 11624,
+    "Bangalore": 11578,
+    "BLR": 11501,
+    "Gurgaon": 9228,
+    "gurugram": 9088,
+    "hyderabad ": 9041,
+    "Hyd": 9035
+  },
+  "unmapped_city_rows": 0,
+  "duplicate_rows_flagged": 3702,
+  "refund_rows": 10128,
+  "refund_rows_with_parent_present": 10128
+}
