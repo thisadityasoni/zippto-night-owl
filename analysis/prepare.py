@@ -20,7 +20,7 @@ import pandas as pd
 from analysis.definitions import CITY_CANONICAL, IST, LAUNCH_AT_IST, NIGHT_HOURS, UTC
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT
+DATA = ROOT / "data" / "raw"
 OUTPUT = ROOT / "outputs"
 
 
