@@ -1,0 +1,25 @@
+{
+  "answers": {
+    "Q1_delivered_orders_cleaned": 316981,
+    "Q10_duplicate_rows_removed": 3702,
+    "Q11_raw_rows_stamped_utc": 102224
+  },
+  "row_accounting": {
+    "raw_rows": 340249,
+    "raw_delivered_rows": 321328,
+    "dropped_test_delivered_rows": 886,
+    "dropped_duplicate_delivered_rows": 3461,
+    "cleaned_delivered_rows": 316981,
+    "cleaned_other_status_rows_retained_separately": 18666
+  },
+  "checks": {
+    "order_id_unique": true,
+    "city_unmapped_rows": 0,
+    "null_timestamp_rows": 0,
+    "min_created_at_ist": "2026-08-03T06:00:31+05:30",
+    "max_created_at_ist": "2026-11-22T23:59:33+05:30",
+    "weeks_covered": 16,
+    "since_launch_rows": 173726,
+    "night_rows": 29343
+  }
+}
