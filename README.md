@@ -1,33 +1,147 @@
-# Zippto Night Owl dataset (v1.1)
+# Zippto Night Owl
 
-India AI Open, Round 2, Data Analyst (Build).
+Data analysis project for the India AI Open, Round 2 – Data Analyst (Build).
 
-The files you were given are unchanged and live in `data/raw/`:
+The project analyzes 16 weeks of Zippto order data, including cleaning
+irregular timestamps and city spellings, delivered-order de-duplication,
+night/day behavior, refunds, contribution measures, and a night free-delivery
+experiment. The 12 required business questions are listed in
+[`docs/questions.md`](docs/questions.md).
 
-- `orders.csv`: about 340,000 raw order rows over 16 weeks (from 3 August 2026), with promo codes, delivery fees, promised and delivered minutes, refunds (negative rows, status REFUNDED) and real-world mess: duplicates, city spellings, UTC and IST timestamps mixed (`source_system`), test orders.
-- `customers.csv`, `stores.csv`, `riders.csv`: dimensions.
-- `experiment_assignment.csv`: each customer's group (`free_delivery` or `control`) for the night free-delivery experiment.
-- `cost_sheet.json`, `cost_rider_by_hour.csv`: margin, packaging, night store and rider costs.
+## Repository contents
 
-The 12 business questions are in `docs/questions.md`.
-
-## Layout
-
-```
-data/raw/     files as provided, never edited
-analysis/     code that reads those files
-notebooks/    walkthroughs that call the code
-docs/         the question brief
-outputs/      counts and later answer tables
+```text
+data/raw/       Source files provided for the project
+analysis/       Data preparation and cleaning code
+dashboard/      Streamlit dashboard
+notebooks/      Data walkthrough notebooks
+docs/           Project question brief
+outputs/        Generated profiles and intermediate answers
 ```
 
-`analysis/prepare.py` labels each raw order. It does not drop rows and does not answer the 12 questions. The counts from that pass are in `outputs/step1_profile.json`.
+The source files under `data/raw/` are not edited by the analysis code:
 
-`analysis/clean.py` builds the cleaned delivered-orders table: test orders and duplicate rows are dropped, only DELIVERED orders are kept, and city/timestamp labels come from step 1. It answers Q1, Q10 and Q11; counts are in `outputs/step2_clean.json` (316,981 delivered orders, 3,702 duplicate rows removed, 102,224 raw rows stamped UTC).
+- `orders.csv`: approximately 340,000 order rows across 16 weeks
+- `customers.csv`, `stores.csv`, and `riders.csv`: supporting dimensions
+- `experiment_assignment.csv`: free-delivery/control experiment assignments
+- `cost_sheet.json` and `cost_rider_by_hour.csv`: margin and cost inputs
 
-Run from the repo root:
+## Current project status
+
+Implemented:
+
+- Raw-order labeling for UTC/naive timestamps, IST conversion, canonical cities,
+  test orders, refunds, and duplicate order rows
+- Cleaned delivered-order table logic
+- Initial Q1, Q10, and Q11 outputs
+- Streamlit dashboard with city, date, period, and night/day filters
+
+In progress or not yet complete:
+
+- Remaining business questions and final reconciled answer table
+- Report and one-page CFO memo
+- Public dashboard deployment
+- Final report-to-query reconciliation
+
+This status should be updated when the remaining report and analysis
+deliverables are complete.
+
+## Cleaning and analysis
+
+### Definitions
+
+- **Night:** orders placed between 00:00:00 and 03:59:59 IST
+- **Day:** all other hours
+- **Since launch:** 28 September 2026, 00:00 IST or later
+- UTC timestamps ending in `Z` are converted to IST.
+- Naive application timestamps are treated as IST.
+- City variants are mapped to Bengaluru, Mumbai, Gurugram, and Hyderabad.
+- Test orders are excluded.
+- Duplicate rows are identified by repeated `order_id`; later copies are
+  removed.
+- REFUNDED rows are separate negative rows and are not included in the
+  delivered-order base.
+
+### Run the preparation and cleaning steps
+
+From the repository root:
 
 ```bash
 python -m analysis.prepare
 python -m analysis.clean
 ```
+
+`analysis.prepare` keeps every raw row and adds cleaning labels. Counts from
+this pass are written to `outputs/step1_profile.json`.
+
+`analysis.clean` applies the delivered-order filtering rules and writes
+`outputs/step2_clean.json`.
+
+The repository's checked-in `.venv` is environment-specific and may point to
+an unavailable local Python executable. For reproducible setup, create a new
+environment instead of relying on it.
+
+## Dashboard
+
+The Streamlit dashboard is [dashboard/app.py](dashboard/app.py). It reads the
+source files, applies the project cleaning rules, and provides:
+
+- City filter
+- Order date range
+- All time/since launch period filter
+- All/night/day filter
+- Delivered-order and GMV KPIs
+- GMV by city
+- Night/day orders over time
+- City-level summary table
+- Data checks and methodology
+
+### Run locally
+
+```bash
+python -m venv .dashboard-venv
+source .dashboard-venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+streamlit run dashboard/app.py
+```
+
+Open the local URL printed by Streamlit, usually
+`http://localhost:8501`.
+
+### Public deployment
+
+The dashboard can be deployed from this repository to Streamlit Community
+Cloud or another approved Streamlit host:
+
+1. Push this repository to GitHub.
+2. Create a new app/host deployment.
+3. Select `dashboard/app.py` as the entry point.
+4. Set the repository root as the working directory or project root.
+5. Install [requirements.txt](requirements.txt).
+6. After deployment, open the public URL in an incognito/private browser and
+   verify that it loads and the filters respond.
+7. Add the verified public URL below.
+
+**Public dashboard URL:** `Add deployed URL here`
+
+The dashboard should not require a login or repository access in the browser.
+Deployment credentials and account permissions are not stored in this
+repository.
+
+## Outputs
+
+- `outputs/step1_profile.json`: raw-row and labeling profile
+- `outputs/step2_clean.json`: cleaned delivered-order counts and checks
+
+When the remaining questions are completed, the final answer table and
+corresponding reproducible queries/scripts should be linked here and reconciled
+against the report and dashboard.
+
+## Notes
+
+- Use the repository root as the working directory when running modules or the
+  dashboard.
+- Dashboard metrics and the final report must use the same cleaning rules.
+- Large source data and generated figures should be reviewed before committing
+  to ensure they are appropriate for the repository and submission.
