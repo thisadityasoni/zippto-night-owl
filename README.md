@@ -126,7 +126,7 @@ Cloud or another approved Streamlit host:
    verify that it loads and the filters respond.
 7. Add the verified public URL below.
 
-**Public dashboard URL:** `Add deployed URL here`
+**Public dashboard URL:** https://zippto-night-owl-bgrjzmbibgyzywnkfdug7l.streamlit.app/
 
 The dashboard should not require a login or repository access in the browser.
 Deployment credentials and account permissions are not stored in this
