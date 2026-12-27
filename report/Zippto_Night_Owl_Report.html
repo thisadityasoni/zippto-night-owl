@@ -1,0 +1,126 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@page { size: A4; margin: 16mm; }
+body { font-family: Arial, sans-serif; color: #17202a; font-size: 11pt; line-height: 1.35; }
+h1 { color: #17365d; font-size: 24pt; margin-bottom: 8mm; }
+h2 { color: #17365d; font-size: 15pt; margin-top: 7mm; border-bottom: 1px solid #d5d8dc; }
+table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+th { background: #17365d; color: white; }
+th, td { border: 1px solid #aab7b8; padding: 5px; vertical-align: top; }
+tr:nth-child(even) { background: #f4f6f7; }
+blockquote { border-left: 4px solid #17365d; padding-left: 10px; }
+</style>
+</head>
+<body><h1>Zippto Night Owl — Data Analysis Report</h1>
+<h2>Executive summary</h2>
+<p>After cleaning, the dataset contains 316,981 delivered orders across 16 weeks.
+Since launch, night orders account for 16.89% of orders. Night orders have a
+lower average GMV (₹475.08) than day orders (₹575.30), but higher on-time
+performance (80.31% versus 66.58%). Night delivery is contribution-negative
+under the supplied cost assumptions (approximately -₹21.52 per night order),
+while day delivery contributes approximately ₹97.17 per order. Hyderabad has
+the lowest night contribution at approximately -₹52.14 per night order.</p>
+<p>The supplied experiment shows 0.7467 night orders per assigned free-delivery
+user versus 0.6501 for control, a 14.85% lift.</p>
+<h2>12 business answers</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1 Delivered orders, all 16 weeks</td>
+<td>316,981</td>
+</tr>
+<tr>
+<td>Q2 Net GMV by city since launch</td>
+<td>Bengaluru ₹32.112m (rank 1); Mumbai ₹29.153m (rank 2); Gurugram ₹17.009m (rank 3); Hyderabad ₹16.809m (rank 4)</td>
+</tr>
+<tr>
+<td>Q3 Night share since launch</td>
+<td>16.89%</td>
+</tr>
+<tr>
+<td>Q4 Average GMV</td>
+<td>Night ₹475.08; day ₹575.30</td>
+</tr>
+<tr>
+<td>Q5 On-time</td>
+<td>Night 80.31%; day 66.58%</td>
+</tr>
+<tr>
+<td>Q6 Contribution margin per order</td>
+<td>Night approximately -₹21.52; day approximately ₹97.17</td>
+</tr>
+<tr>
+<td>Q7 Lowest night contribution city</td>
+<td>Hyderabad, approximately -₹52.14 per night order</td>
+</tr>
+<tr>
+<td>Q8 Night repeat rate</td>
+<td>85.72%</td>
+</tr>
+<tr>
+<td>Q9 Refund rate</td>
+<td>Night 3.76%; day 1.68%</td>
+</tr>
+<tr>
+<td>Q10 Duplicate rows removed</td>
+<td>3,702</td>
+</tr>
+<tr>
+<td>Q11 Raw rows stamped UTC</td>
+<td>102,224</td>
+</tr>
+<tr>
+<td>Q12 Experiment</td>
+<td>Free delivery 0.7467; control 0.6501 night orders per assigned user; 14.85% lift</td>
+</tr>
+</tbody>
+</table>
+<h2>Methodology</h2>
+<ul>
+<li>The cleaned delivered base excludes test rows and repeated <code>order_id</code> rows,
+  keeps <code>DELIVERED</code> status, and canonicalizes city spellings.</li>
+<li>UTC timestamps ending in <code>Z</code> are converted to IST; naive app timestamps are
+  treated as IST.</li>
+<li>Night is 00:00–03:59 IST. Since launch is 28 September 2026 00:00 IST.</li>
+<li>Refund GMV is negative in the source. Net GMV equals delivered GMV plus
+  refund GMV.</li>
+<li>Contribution net revenue follows the supplied cost sheet:
+  <code>22% × (GMV - discount) + delivery fee</code>. Rider cost is looked up by order
+  hour and packaging cost is ₹7 per order.</li>
+<li>Night store cost is ₹2,300 per night-enabled store-night since launch.
+  Store-nights are included even when there are no orders, and cost is
+  allocated across night orders. Q7 uses the city's night-enabled store-nights
+  allocated across that city's night orders.</li>
+<li>Refund rate is absolute negative refund GMV divided by delivered GMV.</li>
+<li>Q12 uses all assigned users as denominator, including users with zero
+  cleaned night orders.</li>
+</ul>
+<h2>CFO memo</h2>
+<p><strong>To:</strong> CFO / Leadership</p>
+<p><strong>Subject:</strong> Night delivery economics</p>
+<p>Night delivery is growing enough to matter (16.89% of post-launch orders),
+but the current supplied-cost model does not support its unit economics:
+night orders have approximately -₹21.52 contribution per order versus ₹97.17
+for day orders. The night-store allocation is the dominant strategic issue;
+Hyderabad is the weakest city at approximately -₹52.14 per night order.</p>
+<p>Before scaling night operations, investigate store-level utilization and
+confirm the treatment of refunds and store-nights with no orders. Test targeted
+service-fee, basket-size, or rider-routing changes and restrict expansion in
+markets where store-night costs remain above incremental revenue. Continue the
+free-delivery experiment, but read the 14.85% observed lift as descriptive
+until statistical uncertainty and sample assignment validity are assessed.</p>
+<h2>Reconciliation</h2>
+<p>The canonical answer-generation code is <code>analysis/answers.py</code>.
+Generated machine-readable outputs are <code>outputs/answers.json</code> and
+<code>outputs/answers.csv</code>. Source cleaning is implemented in
+<code>analysis/prepare.py</code> and <code>analysis/clean.py</code>.</p></body>
+</html>
