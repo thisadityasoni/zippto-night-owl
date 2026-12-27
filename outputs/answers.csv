@@ -1,0 +1,17 @@
+question,description,value
+Q1,Delivered orders after cleaning (all 16 weeks),316981
+Q2,Net GMV by city since launch,"[{'city': 'Bengaluru', 'delivered_gmv': 32768928.7, 'refund_gmv': -657007.53, 'net_gmv': 32111921.169999998, 'rank': 1}, {'city': 'Mumbai', 'delivered_gmv': 29750190.0, 'refund_gmv': -597673.61, 'net_gmv': 29152516.39, 'rank': 2}, {'city': 'Gurugram', 'delivered_gmv': 17351666.92, 'refund_gmv': -343061.66, 'net_gmv': 17008605.26, 'rank': 3}, {'city': 'Hyderabad', 'delivered_gmv': 17133019.82, 'refund_gmv': -324135.17, 'net_gmv': 16808884.65, 'rank': 4}]"
+Q3,Night order share since launch (%),16.890390615106547
+Q4_night,Average GMV of night orders since launch,475.07597246361996
+Q4_day,Average GMV of day orders since launch,575.3007707278558
+Q5_night,On-time % for night orders since launch,80.31216985311659
+Q5_day,On-time % for day orders since launch,66.58401612378188
+Q6_night,Contribution margin per night order since launch,-21.521774515216578
+Q6_day,Contribution margin per day order since launch,97.17427785265579
+Q7,City with most negative contribution per night order,"{'city': 'Hyderabad', 'contribution_per_night_order': -52.14308919185931}"
+Q8,Night repeat rate (%),85.71587867975022
+Q9_night,Refund rate for night orders (%),3.764162147801082
+Q9_day,Refund rate for day orders (%),1.6820208841679285
+Q10,Duplicate order rows removed,3702
+Q11,Raw rows stamped UTC,102224
+Q12,Experiment night orders per assigned user and lift,"{'groups': [{'experiment_group': 'control', 'night_orders': 13589.0, 'assigned_users': 20902, 'night_orders_per_assigned_user': 0.6501291742416994}, {'experiment_group': 'free_delivery', 'night_orders': 15754.0, 'assigned_users': 21098, 'night_orders_per_assigned_user': 0.74670584889563}], 'lift_pct': np.float64(14.854997818945147)}"

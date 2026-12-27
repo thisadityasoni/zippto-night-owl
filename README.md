@@ -33,18 +33,17 @@ Implemented:
 - Raw-order labeling for UTC/naive timestamps, IST conversion, canonical cities,
   test orders, refunds, and duplicate order rows
 - Cleaned delivered-order table logic
-- Initial Q1, Q10, and Q11 outputs
+- Reproducible answers for all 12 questions
 - Streamlit dashboard with city, date, period, and night/day filters
+- Report draft and one-page CFO memo
 
-In progress or not yet complete:
+Remaining:
 
-- Remaining business questions and final reconciled answer table
-- Report and one-page CFO memo
-- Public dashboard deployment
-- Final report-to-query reconciliation
-
-This status should be updated when the remaining report and analysis
-deliverables are complete.
+- Public dashboard deployment and incognito verification
+- Final report export (for example PDF)
+- SQL/BI translation and final reconciliation, if required by the submission
+- Statistical validation of the experiment and any assumptions requiring
+  stakeholder confirmation
 
 ## Cleaning and analysis
 
@@ -76,6 +75,10 @@ this pass are written to `outputs/step1_profile.json`.
 
 `analysis.clean` applies the delivered-order filtering rules and writes
 `outputs/step2_clean.json`.
+
+Run `python -m analysis.answers` to generate all 12 answers in
+`outputs/answers.json` and `outputs/answers.csv`. The question-to-code inventory
+is in `queries/README.md`.
 
 The repository's checked-in `.venv` is environment-specific and may point to
 an unavailable local Python executable. For reproducible setup, create a new
@@ -133,10 +136,22 @@ repository.
 
 - `outputs/step1_profile.json`: raw-row and labeling profile
 - `outputs/step2_clean.json`: cleaned delivered-order counts and checks
+- `outputs/answers.json`: all 12 answers in machine-readable form
+- `outputs/answers.csv`: all 12 answers in tabular form
+- `report/Zippto_Night_Owl_Report.md`: report draft and methodology
+- `report/CFO_Memo.md`: one-page CFO memo
+- `report/Zippto_Night_Owl_Report.pdf`: PDF report export
+- `report/CFO_Memo.pdf`: PDF CFO memo export
 
-When the remaining questions are completed, the final answer table and
-corresponding reproducible queries/scripts should be linked here and reconciled
-against the report and dashboard.
+To regenerate the HTML/PDF exports:
+
+```bash
+pip install -r requirements.txt
+python report/export.py
+```
+
+Reconcile
+final report numbers against `analysis/answers.py` and `outputs/answers.*`.
 
 ## Notes
 
