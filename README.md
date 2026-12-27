@@ -19,6 +19,14 @@ docs/           Project question brief
 outputs/        Generated profiles and intermediate answers
 ```
 
+## Notebooks
+
+- `notebooks/01_label_orders.ipynb`: labels raw rows and profiles cleaning flags.
+- `notebooks/02_clean_delivered_orders.ipynb`: builds the cleaned delivered base.
+- `notebooks/03_business_answers.ipynb`: regenerates and presents all 12 answers.
+- `notebooks/04_experiment_and_sql_reconciliation.ipynb`: checks experiment and
+  SQL/Python reconciliation.
+
 The source files under `data/raw/` are not edited by the analysis code:
 
 - `orders.csv`: approximately 340,000 order rows across 16 weeks
