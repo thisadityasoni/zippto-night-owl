@@ -140,8 +140,17 @@ repository.
 - `outputs/answers.csv`: all 12 answers in tabular form
 - `report/Zippto_Night_Owl_Report.md`: report draft and methodology
 - `report/CFO_Memo.md`: one-page CFO memo
+- `report/Zippto_Night_Owl_Report.pdf`: PDF report export
+- `report/CFO_Memo.pdf`: PDF CFO memo export
 
-The report is Markdown until a final PDF/Word export is produced. Reconcile
+To regenerate the HTML/PDF exports:
+
+```bash
+pip install -r requirements.txt
+python report/export.py
+```
+
+Reconcile
 final report numbers against `analysis/answers.py` and `outputs/answers.*`.
 
 ## Notes
