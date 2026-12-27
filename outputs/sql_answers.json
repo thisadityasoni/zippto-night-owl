@@ -1,0 +1,119 @@
+{
+  "Q1": [
+    {
+      "delivered_orders": 316981
+    }
+  ],
+  "Q2": [
+    {
+      "city": "Bengaluru",
+      "delivered_gmv": 32768928.7,
+      "refund_gmv": -657007.53,
+      "net_gmv": 32111921.169999998,
+      "rank": 1
+    },
+    {
+      "city": "Mumbai",
+      "delivered_gmv": 29750190.0,
+      "refund_gmv": -597673.61,
+      "net_gmv": 29152516.39,
+      "rank": 2
+    },
+    {
+      "city": "Gurugram",
+      "delivered_gmv": 17351666.92,
+      "refund_gmv": -343061.66,
+      "net_gmv": 17008605.26,
+      "rank": 3
+    },
+    {
+      "city": "Hyderabad",
+      "delivered_gmv": 17133019.82,
+      "refund_gmv": -324135.17,
+      "net_gmv": 16808884.65,
+      "rank": 4
+    }
+  ],
+  "Q3": [
+    {
+      "night_share_pct": 16.890390615106547
+    }
+  ],
+  "Q4": [
+    {
+      "is_night": 1,
+      "average_gmv": 475.07597246361996
+    },
+    {
+      "is_night": 0,
+      "average_gmv": 575.3007707278558
+    }
+  ],
+  "Q5": [
+    {
+      "is_night": 1,
+      "on_time_pct": 80.31216985311659
+    },
+    {
+      "is_night": 0,
+      "on_time_pct": 66.58401612378188
+    }
+  ],
+  "Q6": [
+    {
+      "is_night": 1,
+      "contribution_per_order": -21.521774515216578
+    },
+    {
+      "is_night": 0,
+      "contribution_per_order": 97.17427785265578
+    }
+  ],
+  "Q7": [
+    {
+      "city": "Hyderabad",
+      "contribution_per_night_order": -52.14308919185931
+    }
+  ],
+  "Q8": [
+    {
+      "repeat_rate_pct": 85.71587867975022
+    }
+  ],
+  "Q9": [
+    {
+      "is_night": 1,
+      "refund_rate_pct": 3.764162147801082
+    },
+    {
+      "is_night": 0,
+      "refund_rate_pct": 1.6820208841679283
+    }
+  ],
+  "Q10": [
+    {
+      "duplicate_rows_removed": 3702
+    }
+  ],
+  "Q11": [
+    {
+      "raw_rows_stamped_utc": 102224
+    }
+  ],
+  "Q12": [
+    {
+      "experiment_group": "control",
+      "night_orders": 13589,
+      "assigned_users": 20902,
+      "night_orders_per_assigned_user": 0.6501291742416994,
+      "lift_pct": 14.854997818945147
+    },
+    {
+      "experiment_group": "free_delivery",
+      "night_orders": 15754,
+      "assigned_users": 21098,
+      "night_orders_per_assigned_user": 0.74670584889563,
+      "lift_pct": 14.854997818945147
+    }
+  ]
+}
